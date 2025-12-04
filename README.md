@@ -3,12 +3,12 @@
 A Flask web application for EMU students to buy and sell items on campus - like Facebook Marketplace but specifically for the EMU community.
 
 ## Features
-- 🔐 User authentication (signup/login with secure password hashing)
-- 📝 Post items for sale with image uploads or URLs
-- 🏷️ Category filtering (Textbooks, Clothing, Dorm items, Other)
-- ✏️ Edit and delete your own listings
-- 👤 View seller contact information when logged in
-- 💾 SQLite database for persistent data storage
+-  User authentication (signup/login with secure password hashing)
+-  Post items for sale with image uploads or URLs
+-  Category filtering (Textbooks, Clothing, Dorm items, Other)
+-  Edit and delete your own listings
+-  View seller contact information when logged in
+-  SQLite database for persistent data storage
 
 ## Technologies Used
 - **Backend:** Flask, SQLAlchemy, Flask-Migrate
@@ -71,12 +71,12 @@ EMU-Student-Marketplace/
 ```
 
 ## Assignment Requirements Met
-✅ **GET route with iterable data:** Homepage displays all listings from database  
-✅ **POST route accepting form data:** Multiple forms (signup, login, post item, edit)  
-✅ **Base template inheritance:** All pages extend `base.html` with Pico CSS and navbar  
-✅ **Working forms:** Signup, login, post item, and edit item forms all functional  
-✅ **Database integration:** SQLite with User and Listing models and relationships  
-✅ **User authentication:** Secure login/logout with password hashing  
+ **GET route with iterable data:** Homepage displays all listings from database  
+ **POST route accepting form data:** Multiple forms (signup, login, post item, edit)  
+ **Base template inheritance:** All pages extend `base.html` with Pico CSS and navbar  
+ **Working forms:** Signup, login, post item, and edit item forms all functional  
+ **Database integration:** SQLite with User and Listing models and relationships  
+ **User authentication:** Secure login/logout with password hashing  
 
 ## Database Schema
 
