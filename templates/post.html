@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<article class="form-card">
+  <h2>Post New Item</h2>
+
+  {% if error %}
+    <article class="secondary">{{ error }}</article>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+
+    <label>
+      Item Name
+      <input type="text" name="itemName" required>
+    </label>
+
+    <label>
+      Description
+      <textarea name="description" rows="4" required></textarea>
+    </label>
+
+    <label>
+      Category
+      <select name="category" required>
+        <option value="textbooks">Textbooks</option>
+        <option value="clothing">Clothing</option>
+        <option value="dorm">Dorm</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+
+    <label>
+      Price
+      <input type="number" step="0.01" name="price" required>
+    </label>
+
+    <fieldset>
+      <legend>Image</legend>
+
+      <label>
+        Image URL
+        <input type="url" name="imageUrl" placeholder="https://example.com/image.jpg">
+      </label>
+
+      <label>
+        Or Upload File
+        <input type="file" name="imageFile" accept="image/*">
+      </label>
+    </fieldset>
+
+    <button type="submit">Post Item</button>
+  </form>
+</article>
+
+{% endblock %}

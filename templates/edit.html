@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="form-card">
+  <h2>Edit Listing</h2>
+
+  {% if error %}
+    <article class="secondary">{{ error }}</article>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    <label>
+      Item Name
+      <input type="text" name="itemName" value="{{ item.itemName }}" required>
+    </label>
+
+    <label>
+      Description
+      <textarea name="description" rows="4" required>{{ item.description }}</textarea>
+    </label>
+
+    <label>
+      Category
+      <select name="category">
+        {% for c in ["textbooks","clothing","dorm","other"] %}
+        <option value="{{ c }}" {% if item.category == c %}selected{% endif %}>{{ c.capitalize() }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      Price
+      <input type="number" step="0.01" name="price" value="{{ item.price }}" required>
+    </label>
+
+    {% if item.image %}
+      <p>Current Image:</p>
+      {% if item.image.startswith("http") %}
+        <img src="{{ item.image }}" class="listing-image">
+      {% else %}
+        <img src="{{ url_for('static', filename=item.image) }}" class="listing-image">
+      {% endif %}
+    {% endif %}
+
+    <fieldset>
+      <legend>Replace Image</legend>
+
+      <label>
+        New Image URL
+        <input type="url" name="imageUrl">
+      </label>
+
+      <label>
+        Upload New File
+        <input type="file" name="imageFile" accept="image/*">
+      </label>
+    </fieldset>
+
+    <button type="submit">Save Changes</button>
+  </form>
+</article>
+{% endblock %}

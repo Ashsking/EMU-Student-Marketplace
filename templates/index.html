@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Marketplace</h2>
+
+<form method="get">
+  <label>
+    Filter by category:
+    <select name="category" onchange="this.form.submit()">
+      <option value="all">All</option>
+      <option value="textbooks" {% if category_filter=="textbooks" %}selected{% endif %}>Textbooks</option>
+      <option value="clothing" {% if category_filter=="clothing" %}selected{% endif %}>Clothing</option>
+      <option value="dorm" {% if category_filter=="dorm" %}selected{% endif %}>Dorm</option>
+      <option value="other" {% if category_filter=="other" %}selected{% endif %}>Other</option>
+    </select>
+  </label>
+</form>
+
+<div class="market-grid">
+  {% for item in listings %}
+  <article class="market-card">
+    {% if item.image %}
+      {% if item.image.startswith("http") %}
+        <img src="{{ item.image }}">
+      {% else %}
+        <img src="{{ url_for('static', filename=item.image) }}">
+      {% endif %}
+    {% else %}
+      <img src="https://via.placeholder.com/400x200?text=No+Image">
+    {% endif %}
+
+    <div class="market-card-body">
+      <span class="badge badge-{{ item.category }}">{{ item.category }}</span>
+
+      <h3>{{ item.itemName }}</h3>
+      <p class="price-tag">${{ '%.2f'|format(item.price) }}</p>
+
+      <p>{{ item.description }}</p>
+
+      <p><small>Seller: {{ item.seller.username }}</small></p>
+      <p><small>{{ item.datePosted.strftime("%Y-%m-%d %H:%M") }}</small></p>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% endblock %}

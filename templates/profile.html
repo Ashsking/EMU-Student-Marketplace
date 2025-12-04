@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Listings</h2>
+
+<div class="market-grid">
+  {% for item in listings %}
+  <article class="market-card">
+    {% if item.image %}
+      {% if item.image.startswith("http") %}
+        <img src="{{ item.image }}">
+      {% else %}
+        <img src="{{ url_for('static', filename=item.image) }}">
+      {% endif %}
+    {% endif %}
+
+    <div class="market-card-body">
+      <span class="badge badge-{{ item.category }}">{{ item.category }}</span>
+
+      <h3>{{ item.itemName }}</h3>
+      <p class="price-tag">${{ '%.2f'|format(item.price) }}</p>
+
+      <p>{{ item.description }}</p>
+
+      <footer>
+        <a href="{{ url_for('edit', item_id=item.id) }}" role="button">Edit</a>
+        <a href="{{ url_for('delete', item_id=item.id) }}" role="button" class="secondary">Delete</a>
+      </footer>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% endblock %}
